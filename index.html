@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jinhwan Jeong</title>
+<meta name="description" content="Jinhwan Jeong — robot learning, VLA models and real-robot RL. Projects, research and contact.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE  everyday-to-occasion: a young robotics researcher's own site, confident and plain
+   IDEA   a robot cell's spec sheet: the real arm large, the numbers that matter beside it
+   PICTURE the real SO-101 run (GIF) as the hero, with the Isaac Sim twin and a measured spec strip
+   COLOUR graphite ground for the hero band, white below; SO-101 lime as the one sharp accent
+   TYPE   Archivo 800 for headings + Inter for text
+   LAYOUT hero: name across the top, robot picture full width beneath with the spec strip; sections as full-width bands */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1215);--ink:light-dark(#13171b,#e9edf1);--soft:light-dark(#4b5560,#a9b3bd);
+--panel:light-dark(#f3f5f2,#181d21);--line:light-dark(#dfe3de,#2a3137);
+--lime:#c8dc2a;--lime-ink:light-dark(#5b6a00,#d6e84a);--hero:#14181c;--hero-ink:#eef2f4;--hero-soft:#a9b5bf}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,Arial,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Archivo,Arial,sans-serif;margin:0;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:800}
+h3{font-size:21px;font-weight:700}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--hero) 92%,transparent);backdrop-filter:blur(8px);color:var(--hero-ink);padding:12px max(5vw,16px)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}
+nav b{font-family:Archivo,Arial,sans-serif;font-weight:800;margin-right:auto}
+nav a{text-decoration:none;color:var(--hero-soft);font-size:15px;padding:8px 0}
+nav a:hover,nav a:focus-visible{color:var(--lime)}
+.hero{background:var(--hero);color:var(--hero-ink)}
+.hero h1{font-size:clamp(40px,6vw,72px);font-weight:800}
+.hero .lede{font-size:clamp(17px,1.6vw,20px);color:var(--hero-soft);max-width:62ch;margin-top:14px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;font-weight:600;text-decoration:none;border:1.5px solid #3a434b;color:var(--hero-ink)}
+.btn.main{background:var(--lime);border-color:var(--lime);color:#14181c}
+.btn:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.stage{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;margin-top:clamp(28px,4vw,44px)}
+.shot{position:relative;border-radius:14px;overflow:hidden;background:#0b0e10;border:1px solid #2a3137}
+.shot img{width:100%;height:100%;object-fit:cover}
+.shot.main{aspect-ratio:16/10}
+.shot.main img{object-position:50% 50%;transform:scale(1.42)}
+.cap{position:absolute;left:12px;bottom:12px;background:rgba(15,18,21,.82);color:var(--hero-ink);font-size:13px;padding:5px 10px;border-radius:8px}
+.side{display:grid;grid-template-rows:auto 1fr;gap:18px}
+.shot.twin{aspect-ratio:16/9}
+.spec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#2a3137;border:1px solid #2a3137;border-radius:14px;overflow:hidden}
+.spec div{background:#191e22;padding:14px 16px}
+.spec strong{display:block;font-family:Archivo,Arial,sans-serif;font-size:clamp(22px,2.4vw,30px);color:var(--lime);white-space:nowrap}
+.spec span{font-size:13px;color:var(--hero-soft)}
+.head{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;justify-content:space-between;margin-bottom:28px}
+.meta{color:var(--soft);font-size:15px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--panel);border:1px solid var(--line);white-space:nowrap}
+.tag.live{background:var(--lime);border-color:var(--lime);color:#14181c}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:8px 0 26px}
+.node{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;position:relative}
+.node.hot{background:var(--lime);border-color:var(--lime);color:#14181c}
+.node b{display:block;font-family:Archivo,Arial,sans-serif;font-size:17px}
+.node small{font-size:13.5px;line-height:1.4;display:block;margin-top:4px;color:inherit;opacity:.85}
+.node:not(:last-child)::after{content:"";position:absolute;right:-9px;top:50%;width:8px;height:2px;background:var(--soft)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card p{color:var(--soft);margin-top:8px;font-size:15.5px}
+.card p b{color:var(--ink)}
+.results{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:18px;margin-top:18px}
+.big{font-family:Archivo,Arial,sans-serif;font-size:clamp(34px,4vw,48px);font-weight:800;line-height:1;color:var(--lime-ink)}
+.nums{display:grid;gap:18px}
+ul.plain{margin:10px 0 0;padding-left:20px;color:var(--soft)}
+ul.plain li{margin:4px 0}
+.project{border-top:1px solid var(--line);padding-top:36px;margin-top:44px}
+.project:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:start}
+.facts{display:grid;gap:8px;font-size:15.5px}
+.facts div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px}
+.facts dt,.facts span:first-child{color:var(--soft)}
+.alt{background:var(--panel)}
+.alt .card{background:var(--bg)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--soft);font-weight:600}
+td:last-child{white-space:nowrap}
+.grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.skills p{color:var(--soft);margin-top:6px;font-size:15px}
+footer{background:var(--hero);color:var(--hero-ink)}
+footer h2{color:var(--hero-ink)}
+footer .lede{color:var(--hero-soft);margin-top:10px}
+code{font-size:.92em;overflow-wrap:anywhere}
+@media(max-width:900px){.stage,.two,.results{grid-template-columns:minmax(0,1fr)}.cols,.skills{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-template-columns:repeat(3,minmax(0,1fr))}.node::after{display:none}}
+@media(max-width:600px){.cols,.skills,.grid4,.flow{grid-template-columns:minmax(0,1fr)}nav a{font-size:14px}.facts div{grid-template-columns:minmax(0,1fr);gap:0}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0;white-space:normal}.stack td:first-child{font-weight:600}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Jinhwan Jeong</b><a href="#robotics">Robotics</a><a href="#industry">Industry</a><a href="#research">Research</a><a href="#other">Other</a><a href="#contact">Contact</a></div></nav>
+
+<header class="hero band">
+<div class="wrap">
+<h1>Jinhwan Jeong</h1>
+<p class="lede">I build robot learning systems that run on real hardware: vision-language-action models, teleoperation, and reward modeling for real-robot reinforcement learning. Undergraduate in the Intelligent Systems Track at Hansung University, Seoul, graduating Feb 2027.</p>
+<div class="links"><a class="btn main" href="https://github.com/2002jin1020dh">GitHub</a><a class="btn" href="#contact">Contact</a></div>
+<div class="stage">
+<figure class="shot main" style="margin:0"><img src="assets/pai-demo.gif" alt="SO-101 robot arm picking up an object on the real test table"><figcaption class="cap">PAI on the real SO-101 arm</figcaption></figure>
+<div class="side">
+<figure class="shot twin" style="margin:0"><img src="assets/pai-isaac.png" alt="Isaac Sim scene with the SO-101 arm and three colored bins on a table"><figcaption class="cap">Isaac Sim 5.1 digital twin</figcaption></figure>
+<div class="spec">
+<div><strong>28 tok/s</strong><span>Gemma 4 E2B on Jetson</span></div>
+<div><strong>8 GB</strong><span>VLM, ACT and ROS2 on one board</span></div>
+<div><strong>571 + 233</strong><span>teleop demo episodes</span></div>
+<div><strong>5/20 · 3/20</strong><span>real-robot place success</span></div>
+</div>
+</div>
+</div>
+</div>
+</header>
+
+<section class="band" id="robotics"><div class="wrap">
+<div class="head"><h2>Robotics projects</h2><span class="meta">Three projects, from a finished capstone to research in progress</span></div>
+
+<article class="project">
+<div class="head"><h3>PAI: domain-adaptive VLA robot system</h3><span class="meta">Capstone, team of 3 · Mar–Jun 2026 · <span class="tag">Completed</span></span></div>
+<p style="max-width:75ch">One natural-language command, and an SO-101 arm sorts recyclables or clears tableware. The whole stack runs on a Jetson Orin Nano 8GB with no cloud. My role covered the entire pipeline, from data collection and training to on-robot deployment.</p>
+<div class="flow" style="margin-top:22px">
+<div class="node"><b>Camera</b><small>RealSense RGB-D view of the table</small></div>
+<div class="node hot"><b>VLM</b><small>Gemma 4 E2B with a LoRA adapter per domain</small></div>
+<div class="node"><b>Embedding</b><small>target description as a 384-d vector</small></div>
+<div class="node hot"><b>ACT policy</b><small>joint trajectories conditioned on language</small></div>
+<div class="node"><b>SO-101</b><small>grasp and place, then a depth check and retry</small></div>
+</div>
+<div class="cols">
+<div class="card"><h3>The policy ignored the command</h3><p><b>Cause:</b> LeRobot’s ACT routed the language embedding as a state input and silently dropped it. <b>Fix:</b> found it with an embedding-swap test, fixed the routing and retrained.</p></div>
+<div class="card"><h3>Gemma 4 would not run on the Jetson</h3><p><b>Cause:</b> five setups failed on llama.cpp bugs and container issues. <b>Fix:</b> rebuilt llama.cpp with NVIDIA’s recommended flags, reaching about 28 tok/s with images.</p></div>
+<div class="card"><h3>GPU memory ran out on 8 GB</h3><p><b>Cause:</b> memory fragmentation made allocations fail (NvMap ENOMEM). <b>Fix:</b> tuned the allocator and moved part of the load to the CPU.</p></div>
+</div>
+<div class="results">
+<div class="nums">
+<div class="card"><div class="big">5 / 20</div><p>place success, recycling</p></div>
+<div class="card"><div class="big">3 / 20</div><p>place success, tableware</p></div>
+</div>
+<div class="card"><h3>The pipeline ran end to end. Success was low, and these were the causes:</h3>
+<ul class="plain"><li>The policy memorized specific poses instead of generalizing.</li><li>Lateral alignment often drifted off target.</li><li>The camera position shifted between collection sessions.</li><li>Execution was per subtask, but training data was whole episodes.</li></ul>
+<p style="margin-top:12px"><b>Sim-to-real:</b> the Isaac Sim twin with domain randomization is built; sim–real co-training was set aside because gripper–object contact could not be stabilized in simulation.</p>
+<p style="margin-top:12px">Code: <a href="https://github.com/2002jin1020dh/PAI">github.com/2002jin1020dh/PAI</a></p></div>
+</div>
+</article>
+
+<article class="project">
+<div class="head"><h3>Fixed welding robot: heterogeneous-manipulator teleoperation</h3><span class="meta">Industry–academia project with Roboseasy · Sep–Dec 2026 · <span class="tag live">In progress</span></span></div>
+<div class="two">
+<div>
+<p>A 7-servo leader arm (6 joints and a gripper) drives a 6-DoF industrial manipulator in a welding cell through end-effector pose mapping and inverse kinematics.</p>
+<ul class="plain"><li>Layered architecture: a phase state machine, a seam path from part geometry and depth, a learned correction policy and operator corrections, then IK and safety checks.</li><li>Isaac Sim welding-cell simulation and demonstration data for the correction policy.</li><li>48 unit tests under continuous integration.</li></ul>
+</div>
+<dl class="facts card" style="margin:0">
+<div><dt>My role</dt><dd style="margin:0">Data collection, Isaac Sim simulation setup, architecture design</dd></div>
+<div><dt>Stack</dt><dd style="margin:0">Python, inverse kinematics, Isaac Sim, CI</dd></div>
+<div><dt>Code</dt><dd style="margin:0"><a href="https://github.com/2002jin1020dh/Welding_Robot">Welding_Robot</a></dd></div>
+</dl>
+</div>
+</article>
+
+<article class="project">
+<div class="head"><h3>Can a VLM label robot rewards? (HIL-SERL)</h3><span class="meta">Team of 2 · Since Oct 2026 · <span class="tag live">In progress</span></span></div>
+<div class="two">
+<div>
+<p>Human-in-the-loop RL (HIL-SERL) needs a reward classifier labeled by hand. We test whether a local VLM can pre-label it, so people check only part of the labels.</p>
+<div class="scroll" style="margin-top:14px"><table class="stack"><thead><tr><th>Condition</th><th>Reward labels</th><th>Human review</th></tr></thead><tbody>
+<tr><td>A</td><td>VLM pre-labels, a person checks every label</td><td>100%</td></tr>
+<tr><td>B</td><td>VLM pre-labels, a person checks a sample</td><td>25%</td></tr>
+<tr><td>C</td><td>VLM labels alone</td><td>0%</td></tr>
+</tbody></table></div>
+</div>
+<dl class="facts card" style="margin:0">
+<div><dt>My role</dt><dd style="margin:0">Data collection, architecture design</dd></div>
+<div><dt>Setup</dt><dd style="margin:0">SO-ARM101 pick-and-place, wrist and scene cameras, LeRobot</dd></div>
+<div><dt>Status</dt><dd style="margin:0">Plan finalized; pipeline verified on synthetic data; real-robot runs next</dd></div>
+<div><dt>Code</dt><dd style="margin:0"><a href="https://github.com/2002jin1020dh/hil_review">hil_review</a></dd></div>
+</dl>
+</div>
+</article>
+</div></section>
+
+<section class="band alt" id="industry"><div class="wrap">
+<div class="head"><h2>SpecPilot: does the code match the plan?</h2><span class="meta">Industry project with ThinkTree · Fall 2026 · Team lead of 4</span></div>
+<div class="flow" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+<div class="node"><b>Documents</b><small>planning docs in PPT, Word, Excel or PDF</small></div>
+<div class="node"><b>Requirements</b><small>extracted and normalized by an LLM</small></div>
+<div class="node hot"><b>Verification</b><small>each requirement checked against the code</small></div>
+<div class="node"><b>Test specs</b><small>test cases generated per requirement</small></div>
+</div>
+<div class="cols">
+<div class="card"><h3>My role</h3><p>Team lead: system architecture, LLM integration and test-case generation.</p></div>
+<div class="card"><div class="big">140</div><p>requirements extracted from the company’s 15-slide planning deck in about 77 s.</p></div>
+<div class="card"><h3>Grounding check</h3><p>Rejects answers that cite code lines that do not exist. Code: <a href="https://github.com/2002jin1020dh/Specpilot">Specpilot</a></p></div>
+</div>
+</div></section>
+
+<section class="band" id="research"><div class="wrap">
+<div class="head"><h2>Research experience</h2><span class="meta">Independent research · May 2026 – present</span></div>
+<p style="max-width:75ch">I ran and verified large-scale experiments on a shared multi-GPU server, and caught evaluation flaws such as data leakage and split bugs before submission.</p>
+<div class="scroll" style="margin-top:18px"><table class="stack"><thead><tr><th>Topic</th><th>Focus</th><th>Status</th></tr></thead><tbody>
+<tr><td>Exercise movement analysis</td><td>Markerless skeleton-based measurement and fault detection</td><td>Submitted to EAAI (2026)</td></tr>
+<tr><td>Egg defect detection</td><td>Multi-view image fusion for quality inspection</td><td>Preparing SCIE submission</td></tr>
+<tr><td>Error detection under shift</td><td>Medical image models on data from new hospitals</td><td>Preparing SCIE submission</td></tr>
+<tr><td>Federated attack detection</td><td>Adversarial endoscopy images across hospitals</td><td>Preparing SCIE submission</td></tr>
+<tr><td>Cervical spine prediction</td><td>Deep-learning limits in a small clinical cohort</td><td>Preparing SCIE submission</td></tr>
+</tbody></table></div>
+<p class="meta" style="margin-top:10px">EAAI: Engineering Applications of Artificial Intelligence. Research code is not public.</p>
+</div></section>
+
+<section class="band alt" id="other"><div class="wrap">
+<div class="head"><h2>Other projects</h2></div>
+<div class="grid4">
+<div class="card"><h3>JARVIS memory server</h3><p class="meta">Capstone · team of 3 · Mar–Jun 2026</p><p>Long-term memory shared by AI clients over MCP: a bitemporal data model and hybrid search (pgvector, PGroonga, graph) merged by rank fusion. <a href="https://github.com/2002jin1020dh/Jarvis">Jarvis</a></p></div>
+<div class="card"><h3>Fake review detection</h3><p class="meta">Course project · Mar–Aug 2026</p><p>Gated fusion of BERT text features and reviewer behavior on Yelp: Macro F1 0.874, AUC-ROC 0.941. <a href="https://github.com/2002jin1020dh/B_D_P">B_D_P</a></p></div>
+<div class="card"><h3>LLM report platform</h3><p class="meta">Pre-capstone · team of 5 · Fall 2025</p><p>LangGraph multi-agent workflow that turns public cultural data into reports in 30–80 s; I handled data processing and analysis. Paper written and patent application filed.</p></div>
+<div class="card"><h3>PCB defect detection</h3><p class="meta">Course project · team of 2 · Mar–Aug 2025</p><p>Two-stage pipeline, defect presence then defect type, reaching class-wise F1 up to 0.977.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="skills"><div class="wrap">
+<div class="head"><h2>Tools I work with</h2></div>
+<div class="skills">
+<div class="card"><h3>Robotics</h3><p>ROS2 Humble, LeRobot (ACT), Isaac Sim, SO-101 / SO-ARM101, teleoperation and IK, Intel RealSense</p></div>
+<div class="card"><h3>Learning</h3><p>PyTorch, imitation learning, RL (HIL-SERL), LoRA / QLoRA fine-tuning</p></div>
+<div class="card"><h3>VLM / LLM</h3><p>Gemma, llama.cpp, GGUF quantization, LangGraph, MCP</p></div>
+<div class="card"><h3>Edge and infra</h3><p>Jetson Orin Nano, multi-GPU Linux servers, CUDA, Docker, FastAPI, PostgreSQL, AWS, GCP</p></div>
+</div>
+</div></section>
+
+<footer class="band" id="contact"><div class="wrap">
+<h2>Contact</h2>
+<p class="lede">Open to research internships in robot learning and physical AI.</p>
+<div class="links"><a class="btn main" href="mailto:2002jin1020dh@gmail.com">2002jin1020dh@gmail.com</a><a class="btn" href="https://github.com/2002jin1020dh">github.com/2002jin1020dh</a></div>
+<p class="lede" style="font-size:14px;margin-top:26px">© 2026 Jinhwan Jeong</p>
+</div></footer>
+</body>
+</html>
